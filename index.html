@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Impact Framework — Yellow Tech</title>
+<style>
+:root {
+    --yt-yellow: #FFB800;
+    --yt-yellow-light: #FFF8E1;
+    --yt-yellow-dark: #CC9300;
+    --yt-dark: #1A1A1A;
+    --yt-bg: #F7F8FA;
+    --yt-white: #FFFFFF;
+    --yt-gray-50: #F9FAFB;
+    --yt-gray-100: #F3F4F6;
+    --yt-gray-200: #E5E7EB;
+    --yt-gray-300: #D1D5DB;
+    --yt-gray-400: #9CA3AF;
+    --yt-gray-500: #6B7280;
+    --yt-gray-600: #4B5563;
+    --yt-gray-700: #374151;
+    --yt-gray-800: #1F2937;
+    --c-roi: #FFB800;
+    --c-auto: #059669;
+    --c-aug: #2563EB;
+    --c-ready: #8B5CF6;
+    --c-automate: #059669;
+    --c-optimize: #2563EB;
+    --c-progressive: #7C3AED;
+    --c-maintain: #9CA3AF;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--yt-bg);
+    color: var(--yt-gray-800);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: var(--yt-dark);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--yt-yellow);
+}
+.header-brand {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--yt-yellow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.header-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--yt-white);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+}
+
+/* ===== METHODOLOGY ===== */
+.methodology {
+    background: var(--yt-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+.methodology-toggle {
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--yt-yellow-light);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--yt-gray-800);
+    font-family: inherit;
+}
+.methodology-toggle:hover { background: #FFF3CC; }
+.methodology-toggle .arrow { transition: transform 0.2s; font-size: 12px; }
+.methodology-toggle.open .arrow { transform: rotate(180deg); }
+.methodology-content {
+    display: none;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.methodology-content.open { display: block; }
+.methodology-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: var(--yt-gray-800);
+}
+.methodology-content h3:first-child { margin-top: 0; }
+.rec-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+}
+.rec-legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+}
+.rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+.scores-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+}
+.score-legend-item {
+    font-size: 13px;
+    padding: 8px 12px;
+    background: var(--yt-gray-50);
+    border-radius: 6px;
+    border-left: 3px solid;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background: var(--yt-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+.card-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--yt-gray-100);
+}
+.card-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+.card-header .subtitle {
+    font-size: 13px;
+    color: var(--yt-gray-500);
+    font-weight: 400;
+}
+.family-badge {
+    width: 4px;
+    height: 32px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+.card-body { padding: 20px 24px; }
+
+/* ===== INFO FORM ===== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--yt-gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--yt-gray-200);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--yt-gray-800);
+    transition: border-color 0.15s;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--yt-yellow);
+    box-shadow: 0 0 0 3px rgba(255,184,0,0.15);
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 48px;
+}
+
+/* ===== FACTORS ===== */
+.factor {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--yt-gray-100);
+}
+.factor:last-child { border-bottom: none; }
+.factor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.factor-info { flex: 1; min-width: 200px; }
+.factor-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--yt-gray-800);
+}
+.factor-desc {
+    font-size: 12.5px;
+    color: var(--yt-gray-500);
+    margin-top: 2px;
+}
+.factor-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.factor-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 2px solid var(--yt-gray-200);
+    background: var(--yt-white);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--yt-gray-400);
+    transition: all 0.15s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.factor-btn:hover {
+    border-color: var(--yt-gray-300);
+    color: var(--yt-gray-600);
+    background: var(--yt-gray-50);
+}
+.factor-btn.selected {
+    color: var(--yt-white);
+    border-color: transparent;
+}
+.factor-btn.selected[data-family="roi"] { background: var(--c-roi); color: var(--yt-dark); }
+.factor-btn.selected[data-family="auto"] { background: var(--c-auto); }
+.factor-btn.selected[data-family="aug"] { background: var(--c-aug); }
+.factor-btn.selected[data-family="ready"] { background: var(--c-ready); }
+
+.factor-example {
+    font-size: 12px;
+    color: var(--yt-gray-500);
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: var(--yt-gray-50);
+    border-radius: 6px;
+    display: none;
+    font-style: italic;
+}
+.factor-example.visible { display: block; }
+
+/* ===== RESULTS ===== */
+.results-card {
+    background: var(--yt-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 2px solid var(--yt-gray-100);
+}
+.results-card.has-result { border-color: var(--yt-yellow); }
+.results-header {
+    padding: 16px 24px;
+    background: var(--yt-gray-50);
+    border-bottom: 1px solid var(--yt-gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.results-header h2 { font-size: 16px; font-weight: 700; }
+.progress-text { font-size: 13px; color: var(--yt-gray-500); }
+.results-body { padding: 24px; }
+
+.scores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.score-item { }
+.score-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.score-value {
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.score-bar-track {
+    height: 8px;
+    background: var(--yt-gray-100);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+}
+
+.recommendation-box {
+    padding: 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    margin-bottom: 16px;
+}
+.recommendation-box.rec-automate { background: #ECFDF5; border: 1px solid #A7F3D0; }
+.recommendation-box.rec-optimize { background: #EFF6FF; border: 1px solid #BFDBFE; }
+.recommendation-box.rec-progressive { background: #F5F3FF; border: 1px solid #DDD6FE; }
+.recommendation-box.rec-maintain { background: var(--yt-gray-50); border: 1px solid var(--yt-gray-200); }
+.recommendation-box.rec-pending { background: var(--yt-gray-50); border: 1px dashed var(--yt-gray-300); }
+
+.rec-title {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+.rec-automate .rec-title { color: var(--c-automate); }
+.rec-optimize .rec-title { color: var(--c-optimize); }
+.rec-progressive .rec-title { color: var(--c-progressive); }
+.rec-maintain .rec-title { color: var(--c-maintain); }
+.rec-pending .rec-title { color: var(--yt-gray-400); }
+
+.rec-desc {
+    font-size: 14px;
+    color: var(--yt-gray-600);
+    line-height: 1.6;
+}
+.rec-phases {
+    margin-top: 12px;
+    text-align: left;
+    display: inline-block;
+}
+.rec-phase {
+    font-size: 13px;
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.rec-phase-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
+
+.readiness-note {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 4px;
+}
+.readiness-note.high { background: #ECFDF5; color: #065F46; }
+.readiness-note.medium { background: #FFF8E1; color: #92400E; }
+.readiness-note.low { background: #FEF2F2; color: #991B1B; }
+
+/* ===== ACTION BUTTONS ===== */
+.actions-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+.btn-primary {
+    background: var(--yt-yellow);
+    color: var(--yt-dark);
+}
+.btn-primary:hover { background: var(--yt-yellow-dark); }
+.btn-primary:disabled {
+    background: var(--yt-gray-200);
+    color: var(--yt-gray-400);
+    cursor: not-allowed;
+}
+.btn-secondary {
+    background: var(--yt-gray-100);
+    color: var(--yt-gray-700);
+}
+.btn-secondary:hover { background: var(--yt-gray-200); }
+.btn-danger {
+    background: #FEF2F2;
+    color: #DC2626;
+}
+.btn-danger:hover { background: #FEE2E2; }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+
+/* ===== DASHBOARD ===== */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--yt-gray-100);
+}
+.dashboard-header h2 { font-size: 16px; font-weight: 700; }
+.dashboard-stats {
+    display: flex;
+    gap: 16px;
+}
+.dashboard-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--yt-gray-500);
+}
+.stat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.stat-count { font-weight: 700; color: var(--yt-gray-700); }
+
+.dashboard-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--yt-gray-400);
+    font-size: 14px;
+}
+
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.activity-table th {
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--yt-gray-500);
+    background: var(--yt-gray-50);
+    border-bottom: 1px solid var(--yt-gray-200);
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.activity-table th:hover { color: var(--yt-gray-700); }
+.activity-table th .sort-arrow { font-size: 10px; margin-left: 4px; }
+.activity-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--yt-gray-100);
+    vertical-align: middle;
+}
+.activity-table tr:hover td { background: var(--yt-gray-50); }
+.activity-table tr { cursor: pointer; }
+
+.td-name { font-weight: 600; color: var(--yt-gray-800); }
+.td-function { color: var(--yt-gray-500); }
+.td-score {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+}
+
+.rec-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.rec-badge.automate { background: #ECFDF5; color: #059669; }
+.rec-badge.optimize { background: #EFF6FF; color: #2563EB; }
+.rec-badge.progressive { background: #F5F3FF; color: #7C3AED; }
+.rec-badge.maintain { background: var(--yt-gray-100); color: var(--yt-gray-500); }
+
+.td-actions {
+    display: flex;
+    gap: 6px;
+}
+.icon-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--yt-gray-400);
+    transition: all 0.15s;
+}
+.icon-btn:hover { background: var(--yt-gray-100); color: var(--yt-gray-700); }
+.icon-btn.delete:hover { background: #FEF2F2; color: #DC2626; }
+
+/* ===== TOAST ===== */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--yt-dark);
+    color: var(--yt-white);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+.toast.visible { transform: translateX(-50%) translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+    .header { padding: 16px 20px; flex-direction: column; gap: 4px; }
+    .form-row { grid-template-columns: 1fr; }
+    .scores-grid { grid-template-columns: 1fr; }
+    .rec-legend { grid-template-columns: 1fr; }
+    .scores-legend { grid-template-columns: 1fr; }
+    .factor-top { flex-direction: column; align-items: flex-start; }
+    .dashboard-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+    .dashboard-stats { flex-wrap: wrap; }
+    .activity-table { font-size: 12px; }
+    .activity-table th, .activity-table td { padding: 8px 10px; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+    body { background: white; }
+    .header { background: white; border-bottom: 2px solid #000; }
+    .header-brand { color: #000; }
+    .header-title { color: #000; }
+    .methodology { display: none; }
+    .btn, .icon-btn, .actions-row { display: none !important; }
+    .card, .results-card { box-shadow: none; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-brand">Yellow Tech</div>
+    <div class="header-title">AI Impact Framework</div>
+</div>
+
+<div class="container">
+
+<!-- METHODOLOGY -->
+<div class="methodology">
+    <button class="methodology-toggle" onclick="toggleMethodology()">
+        Come funziona il framework
+        <span class="arrow">&#9660;</span>
+    </button>
+    <div class="methodology-content" id="methodologyContent">
+        <h3>Cos'è il framework</h3>
+        <p>Un framework decisionale che valuta ogni attività aziendale su <strong>13 fattori</strong> e determina la strategia AI ottimale. Unifica l'assessment delle persone e la mappatura dei processi in un unico strumento diagnostico.</p>
+
+        <h3>Le 4 raccomandazioni</h3>
+        <div class="rec-legend">
+            <div class="rec-legend-item">
+                <div class="rec-dot" style="background:var(--c-automate)"></div>
+                <div><strong>Automatizza con Agenti AI</strong> — Il volume e la natura dell'attività giustificano un agente AI dedicato.</div>
+            </div>
+            <div class="rec-legend-item">
+                <div class="rec-dot" style="background:var(--c-optimize)"></div>
+                <div><strong>Potenzia con Strumenti AI</strong> — Le stesse persone, con strumenti AI, possono fare questa attività meglio e più velocemente.</div>
+            </div>
+            <div class="rec-legend-item">
+                <div class="rec-dot" style="background:var(--c-progressive)"></div>
+                <div><strong>Percorso Progressivo</strong> — Prima potenzia le persone con AI tools, poi automatizza con agenti quando il processo è standardizzato.</div>
+            </div>
+            <div class="rec-legend-item">
+                <div class="rec-dot" style="background:var(--c-maintain)"></div>
+                <div><strong>Mantieni</strong> — L'attività non giustifica un intervento AI per volume insufficiente o natura non adatta.</div>
+            </div>
+        </div>
+
+        <h3>I 4 score (0-100)</h3>
+        <div class="scores-legend">
+            <div class="score-legend-item" style="border-color:var(--c-roi)">
+                <strong>ROI</strong> — Impatto economico: quante persone, per quanto tempo, a che frequenza, a che costo.
+            </div>
+            <div class="score-legend-item" style="border-color:var(--c-auto)">
+                <strong>Automatizzabilità</strong> — Standardizzazione, giudizio umano, tolleranza errore, vincoli, fattibilità tecnica.
+            </div>
+            <div class="score-legend-item" style="border-color:var(--c-aug)">
+                <strong>Potenziamento</strong> — Quanto gli strumenti AI possono aiutare e se migliorano la qualità dell'output.
+            </div>
+            <div class="score-legend-item" style="border-color:var(--c-ready)">
+                <strong>Prontezza</strong> — Le persone usano già AI? Come la percepiscono? <strong>Prontezza bassa riduce il potenziamento effettivo e spinge verso l'automazione:</strong> se le persone resistono, meglio automatizzare con agenti che forzare l'adozione di strumenti.
+            </div>
+        </div>
+
+        <h3>Come usarlo</h3>
+        <p>1. Identifica ogni attività rilevante dall'assessment di autovalutazione e dalla mappatura processi.<br>
+        2. Per ciascuna, compila i 13 fattori su scala 1-5.<br>
+        3. Il framework calcola i 4 score e produce la raccomandazione.<br>
+        4. Salva le attività e confrontale nel dashboard.</p>
+    </div>
+</div>
+
+<!-- ACTIVITY INFO -->
+<div class="card">
+    <div class="card-header">
+        <h2 id="formTitle">Nuova Attività</h2>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nome attività</label>
+                <input type="text" id="actName" placeholder="es. Ricerca lead per cold call">
+            </div>
+            <div class="form-group">
+                <label>Funzione aziendale</label>
+                <input type="text" id="actFunction" placeholder="es. Sales, HR, Admin">
+            </div>
+            <div class="form-group">
+                <label>Processo</label>
+                <input type="text" id="actProcess" placeholder="es. Prospecting, Invoicing">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Note</label>
+            <textarea id="actNotes" placeholder="Osservazioni, contesto, dettagli utili..."></textarea>
+        </div>
+    </div>
+</div>
+
+<!-- FACTORS -->
+<div id="factorsContainer"></div>
+
+<!-- RESULTS -->
+<div class="results-card" id="resultsCard">
+    <div class="results-header">
+        <h2>Risultato</h2>
+        <span class="progress-text" id="progressText">0/13 fattori compilati</span>
+    </div>
+    <div class="results-body">
+        <div class="scores-grid" id="scoresGrid"></div>
+        <div id="recommendationBox"></div>
+        <div id="readinessNote"></div>
+        <div class="actions-row" id="actionsRow">
+            <button class="btn btn-primary" id="btnSave" disabled onclick="saveActivity()">Salva Attività</button>
+            <button class="btn btn-secondary" onclick="resetForm()">Pulisci</button>
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card" id="dashboardCard" style="display:none">
+    <div class="dashboard-header">
+        <h2>Dashboard Attività</h2>
+        <div class="dashboard-stats" id="dashboardStats"></div>
+    </div>
+    <div id="dashboardBody"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+// ===================================================================
+// DATA MODEL
+// ===================================================================
+
+const FACTORS = [
+    // FAMILY 1: ROI
+    {
+        id: 'f1', family: 'roi', name: 'F1. Volume di persone', weight: 0.30,
+        desc: 'Quante persone svolgono questa attività in azienda?',
+        levels: [
+            { v: 1, label: '1 persona', ex: 'Il CFO prepara il budget trimestrale da solo' },
+            { v: 2, label: '2-3 persone', ex: 'Il team finance (3 persone) che fa reportistica' },
+            { v: 3, label: '4-10 persone', ex: 'Il team HR (6 persone) che fa screening CV' },
+            { v: 4, label: '11-30 persone', ex: 'I 15 commerciali che preparano offerte' },
+            { v: 5, label: '30+ persone', ex: 'Tutti i 40 BDR che fanno prospecting ogni giorno' }
+        ]
+    },
+    {
+        id: 'f2', family: 'roi', name: 'F2. Tempo dedicato per persona', weight: 0.30,
+        desc: 'Quanto tempo dedica ciascuna persona a questa attività?',
+        levels: [
+            { v: 1, label: '<1h / mese', ex: 'Aggiornamento mensile di un file Excel' },
+            { v: 2, label: '1-4h / mese', ex: 'Preparazione della presentazione per il board trimestrale' },
+            { v: 3, label: '1-2h / settimana', ex: 'Preparazione dei meeting settimanali con i clienti' },
+            { v: 4, label: '3-8h / settimana', ex: 'Consulente che prepara deck per i clienti ogni settimana' },
+            { v: 5, label: '>8h / settimana', ex: 'BDR che fanno ricerca lead e informazioni tutto il giorno' }
+        ]
+    },
+    {
+        id: 'f3', family: 'roi', name: 'F3. Frequenza e prevedibilità', weight: 0.20,
+        desc: 'Con che frequenza viene svolta e quanto è prevedibile?',
+        levels: [
+            { v: 1, label: 'Sporadica, su richiesta', ex: 'Analisi ad hoc per il board (2-3 volte l\'anno)' },
+            { v: 2, label: 'Mensile / trimestrale', ex: 'Report mensile per la direzione' },
+            { v: 3, label: 'Settimanale regolare', ex: 'Aggiornamento pipeline CRM ogni lunedì' },
+            { v: 4, label: 'Quotidiana', ex: 'Smistamento email clienti ogni mattina' },
+            { v: 5, label: 'Continua / real-time', ex: 'Classificazione ticket di supporto in arrivo' }
+        ]
+    },
+    {
+        id: 'f4', family: 'roi', name: 'F4. Costo della persona', weight: 0.20,
+        desc: 'Qual è il livello di seniority e costo di chi svolge questa attività?',
+        levels: [
+            { v: 1, label: 'Junior / stagista', ex: 'Stagista che fa data entry nel gestionale' },
+            { v: 2, label: 'Mid-level', ex: 'Impiegato amministrativo che riconcilia fatture' },
+            { v: 3, label: 'Senior', ex: 'Consulente senior che prepara analisi per i clienti' },
+            { v: 4, label: 'Manager / Lead', ex: 'Team lead che rivede e approva le offerte commerciali' },
+            { v: 5, label: 'Director / C-level', ex: 'CEO che fa ricerca strategica e analisi di mercato' }
+        ]
+    },
+
+    // FAMILY 2: AUTOMATION
+    {
+        id: 'f5', family: 'auto', name: 'F5. Standardizzazione', weight: 0.20,
+        desc: 'Quanto è ripetitivo e prevedibile il processo, ogni volta?',
+        levels: [
+            { v: 1, label: 'Ogni volta diverso', ex: 'Negoziazione con un nuovo cliente — ogni trattativa è unica' },
+            { v: 2, label: 'Simile ma molte eccezioni', ex: 'Onboarding nuovi dipendenti — struttura simile, mille varianti' },
+            { v: 3, label: 'Semi-standardizzato', ex: 'Preparazione deck — struttura simile, contenuto diverso' },
+            { v: 4, label: 'Molto standard, poche eccezioni', ex: 'Elaborazione ordini di acquisto con regole fisse' },
+            { v: 5, label: 'Identico ogni volta', ex: 'Riconciliazione fatture — stessi passaggi ogni mese' }
+        ]
+    },
+    {
+        id: 'f6', family: 'auto', name: 'F6. Giudizio umano necessario', weight: 0.25,
+        desc: 'Quanto serve creatività, gusto, empatia o relazione umana?',
+        levels: [
+            { v: 1, label: 'Essenziale', ex: 'Coaching one-to-one, cold call, relazione con il cliente' },
+            { v: 2, label: 'Alto', ex: 'Scrittura di una proposta commerciale personalizzata' },
+            { v: 3, label: 'Medio', ex: 'Scrittura post LinkedIn — creatività + dati' },
+            { v: 4, label: 'Basso', ex: 'Classificazione email in categorie predefinite' },
+            { v: 5, label: 'Nullo', ex: 'Copia-incolla dati da un PDF al gestionale' }
+        ]
+    },
+    {
+        id: 'f7', family: 'auto', name: 'F7. Tolleranza all\'errore', weight: 0.20,
+        desc: 'Quanto ci possiamo permettere che l\'AI sbagli?',
+        levels: [
+            { v: 1, label: 'Zero — conseguenze gravi', ex: 'Compilazione dichiarazioni fiscali, contratti legali' },
+            { v: 2, label: 'Minima — errori costosi', ex: 'Fatturazione clienti — errore = reclamo + correzione' },
+            { v: 3, label: 'Moderata — errori gestibili', ex: 'Primo draft di proposta commerciale (si rivede prima di inviare)' },
+            { v: 4, label: 'Alta — facili da correggere', ex: 'Suggerimento di talking points per una call' },
+            { v: 5, label: 'Molto alta — impatto trascurabile', ex: 'Suggerimento di lead da contattare (se sbagliato, si scarta)' }
+        ]
+    },
+    {
+        id: 'f8', family: 'auto', name: 'F8. Vincoli regolamentari', weight: 0.10,
+        desc: 'Ci sono obblighi legali che richiedono intervento umano?',
+        levels: [
+            { v: 1, label: 'Obblighi stringenti', ex: 'Firma digitale su contratti, responsabilità legale personale' },
+            { v: 2, label: 'Vincoli significativi', ex: 'Trattamento dati sanitari sensibili (GDPR rafforzato)' },
+            { v: 3, label: 'Alcuni vincoli gestibili', ex: 'Cold call — regole su consenso, ma ricerca lead è libera' },
+            { v: 4, label: 'Vincoli minimi', ex: 'Comunicazioni interne — solo policy aziendale' },
+            { v: 5, label: 'Nessun vincolo', ex: 'Ricerca informazioni su fonti pubbliche' }
+        ]
+    },
+    {
+        id: 'f9', family: 'auto', name: 'F9. Fattibilità tecnica', weight: 0.25,
+        desc: 'Quanto è tecnicamente semplice automatizzare? Dati, sistemi, API.',
+        levels: [
+            { v: 1, label: 'Molto complesso', ex: 'Integrare 5 sistemi legacy senza API, con dati su carta' },
+            { v: 2, label: 'Complesso', ex: 'Leggere documenti non strutturati da fonti multiple' },
+            { v: 3, label: 'Medio', ex: 'Leggere email, estrarre dati, aggiornare CRM (API parziali)' },
+            { v: 4, label: 'Semplice', ex: 'Arricchire dati CRM con informazioni da LinkedIn via API' },
+            { v: 5, label: 'Molto semplice', ex: 'Sincronizzare dati tra due SaaS con API REST standard' }
+        ]
+    },
+
+    // FAMILY 3: AUGMENTATION
+    {
+        id: 'f10', family: 'aug', name: 'F10. Applicabilità strumenti AI', weight: 0.60,
+        desc: 'Quanto gli strumenti AI esistenti (ChatGPT, Copilot, etc.) possono aiutare?',
+        levels: [
+            { v: 1, label: 'Nessuna', ex: 'Montaggio componenti in fabbrica, attività puramente fisica' },
+            { v: 2, label: 'Minima', ex: 'Gestione rapporti interpersonali, mediazione conflitti' },
+            { v: 3, label: 'Parziale', ex: 'Analisi contratti legali — AI aiuta nella revisione, serve expertise' },
+            { v: 4, label: 'Significativa', ex: 'Preparazione deck — AI fa draft, struttura, formattazione' },
+            { v: 5, label: 'Alta', ex: 'Ricerca e sintesi informazioni, scrittura report, analisi dati' }
+        ]
+    },
+    {
+        id: 'f11', family: 'aug', name: 'F11. Impatto sulla qualità dell\'output', weight: 0.40,
+        desc: 'Se fatto con AI, l\'output migliora o rischia di peggiorare?',
+        levels: [
+            { v: 1, label: 'Peggiora', ex: 'Email a un cliente VIP — AI la rende generica e fredda' },
+            { v: 2, label: 'Rischia di peggiorare', ex: 'Testo creativo per campagna brand — perde autenticità' },
+            { v: 3, label: 'Neutro — stessa qualità', ex: 'Report dati — stessa qualità, solo più veloce' },
+            { v: 4, label: 'Migliora', ex: 'Ricerca competitor — AI trova più fonti e struttura meglio' },
+            { v: 5, label: 'Migliora molto', ex: 'Analisi di mercato — AI incrocia più dati di quanti ne possa un umano' }
+        ]
+    },
+
+    // FAMILY 4: READINESS
+    {
+        id: 'f12', family: 'ready', name: 'F12. Utilizzo attuale di AI', weight: 0.40,
+        desc: 'Le persone usano già AI per questa attività? (da self-assessment)',
+        levels: [
+            { v: 1, label: 'Nessuno', ex: 'Nessuno nel team ha mai provato ChatGPT o simili' },
+            { v: 2, label: 'Sperimentale', ex: 'Qualcuno prova ChatGPT ogni tanto, senza metodo' },
+            { v: 3, label: 'Parziale', ex: 'Alcuni usano Copilot per le email regolarmente' },
+            { v: 4, label: 'Diffuso', ex: 'La maggior parte usa ChatGPT per ricerche e draft' },
+            { v: 5, label: 'Integrato nel workflow', ex: 'AI è parte standard del processo lavorativo di tutti' }
+        ]
+    },
+    {
+        id: 'f13', family: 'ready', name: 'F13. Sentiment verso AI', weight: 0.60,
+        desc: 'Come si sentono le persone riguardo all\'AI nel loro lavoro? (da self-assessment)',
+        levels: [
+            { v: 1, label: 'Resistenza forte', ex: '"L\'AI ci ruberà il lavoro" — paura e rifiuto attivo' },
+            { v: 2, label: 'Scetticismo', ex: '"Non credo funzioni per il mio lavoro" — dubbi, poco interesse' },
+            { v: 3, label: 'Neutro', ex: '"Potrebbe servire, ma non ho tempo di imparare ora"' },
+            { v: 4, label: 'Positivo', ex: '"Sono curioso, mi piacerebbe capire come usarla meglio"' },
+            { v: 5, label: 'Entusiasta', ex: '"Datemi gli strumenti! Voglio automatizzare tutto"' }
+        ]
+    }
+];
+
+const FAMILIES = {
+    roi:   { name: 'Impatto Economico',      subtitle: 'Quanto vale intervenire su questa attività?',                  color: 'var(--c-roi)' },
+    auto:  { name: 'Automatizzabilità',       subtitle: 'Un agente AI può farlo?',                                      color: 'var(--c-auto)' },
+    aug:   { name: 'Potenziamento con AI',    subtitle: 'Le persone possono farlo meglio con strumenti AI?',             color: 'var(--c-aug)' },
+    ready: { name: 'Prontezza Organizzativa', subtitle: 'Le persone sono pronte al cambiamento? (da self-assessment)',   color: 'var(--c-ready)' }
+};
+
+const FAMILY_ORDER = ['roi', 'auto', 'aug', 'ready'];
+
+// ===================================================================
+// STATE
+// ===================================================================
+
+let activities = JSON.parse(localStorage.getItem('yt-aif-activities') || '[]');
+let editingId = null;
+let currentFactors = {};
+let sortColumn = 'roi';
+let sortDir = -1;
+
+// ===================================================================
+// SCORE CALCULATION
+// ===================================================================
+
+function calcFamilyScore(familyId) {
+    const familyFactors = FACTORS.filter(f => f.family === familyId);
+    let allScored = true;
+    let raw = 0;
+    for (const f of familyFactors) {
+        const val = currentFactors[f.id];
+        if (val === undefined || val === null) { allScored = false; continue; }
+        raw += val * f.weight;
+    }
+    if (!allScored) return null;
+    return Math.round(((raw - 1) / 4) * 100);
+}
+
+function calcAllScores() {
+    return {
+        roi: calcFamilyScore('roi'),
+        auto: calcFamilyScore('auto'),
+        aug: calcFamilyScore('aug'),
+        ready: calcFamilyScore('ready')
+    };
+}
+
+function getEffectiveAug(scores) {
+    const { aug, ready } = scores;
+    if (aug === null) return null;
+    const readyFactor = ready !== null ? (0.4 + 0.6 * ready / 100) : 0.7;
+    return Math.round(aug * readyFactor);
+}
+
+function getRecommendation(scores) {
+    const { roi, auto, aug, ready } = scores;
+    if (roi === null || auto === null || aug === null) return 'pending';
+    if (roi < 30) return 'maintain';
+
+    // Prontezza modifica il potenziamento effettivo:
+    // Persone resistenti (ready basso) → non adotteranno strumenti AI → potenziamento impraticabile
+    // Persone pronte (ready alto) → potenziamento funziona a pieno
+    // Questo spinge naturalmente verso automazione quando le persone resistono
+    const readyFactor = ready !== null ? (0.4 + 0.6 * ready / 100) : 0.7;
+    const effectiveAug = aug * readyFactor;
+
+    const agentViable = auto >= 60;
+    const toolViable = effectiveAug >= 50;
+    const highRoi = roi >= 50;
+    const agentJustified = agentViable && (highRoi || auto >= 75);
+
+    if (agentJustified && toolViable) return 'progressive';
+    if (agentJustified) return 'automate';
+    if (toolViable) return 'optimize';
+    return 'maintain';
+}
+
+const REC_META = {
+    pending:     { title: 'Completa la valutazione', desc: 'Compila tutti i fattori per ricevere la raccomandazione.', cssClass: 'rec-pending' },
+    maintain:    { title: 'Mantieni', desc: 'L\'impatto economico è basso o l\'attività non è adatta a interventi AI. Non vale la pena investire su questa attività al momento.', cssClass: 'rec-maintain' },
+    automate:    { title: 'Automatizza con Agenti AI', desc: 'L\'attività è altamente standardizzata e il volume giustifica l\'investimento in un agente AI dedicato. Costruisci un agente che automatizza questa attività.', cssClass: 'rec-automate' },
+    optimize:    { title: 'Potenzia con Strumenti AI', desc: 'L\'attività resta alle persone, ma possono farla meglio e più velocemente con strumenti AI. Forma le persone all\'uso di ChatGPT, Copilot e strumenti specifici per questa attività.', cssClass: 'rec-optimize' },
+    progressive: { title: 'Percorso Progressivo', desc: 'Questa attività è sia potenziabile con strumenti AI sia automatizzabile con agenti. Il percorso ottimale è in due fasi:', cssClass: 'rec-progressive' }
+};
+
+// ===================================================================
+// RENDERING
+// ===================================================================
+
+function renderFactors() {
+    const container = document.getElementById('factorsContainer');
+    let html = '';
+
+    for (const familyId of FAMILY_ORDER) {
+        const family = FAMILIES[familyId];
+        const familyFactors = FACTORS.filter(f => f.family === familyId);
+
+        html += `<div class="card">
+            <div class="card-header">
+                <div class="family-badge" style="background:${family.color}"></div>
+                <div>
+                    <h2>${family.name}</h2>
+                    <div class="subtitle">${family.subtitle}</div>
+                </div>
+            </div>
+            <div class="card-body">`;
+
+        for (const factor of familyFactors) {
+            html += `<div class="factor" id="factor-${factor.id}">
+                <div class="factor-top">
+                    <div class="factor-info">
+                        <div class="factor-name">${factor.name}</div>
+                        <div class="factor-desc">${factor.desc}</div>
+                    </div>
+                    <div class="factor-buttons">`;
+
+            for (const level of factor.levels) {
+                html += `<button class="factor-btn" data-family="${factor.family}" data-factor="${factor.id}" data-value="${level.v}"
+                    onclick="selectFactor('${factor.id}', ${level.v})" title="${level.label}">${level.v}</button>`;
+            }
+
+            html += `</div></div>
+                <div class="factor-example" id="example-${factor.id}"></div>
+            </div>`;
+        }
+
+        html += `</div></div>`;
+    }
+
+    container.innerHTML = html;
+}
+
+function renderScores() {
+    const scores = calcAllScores();
+    const rec = getRecommendation(scores);
+    const totalScored = FACTORS.filter(f => currentFactors[f.id] !== undefined).length;
+
+    // Progress
+    document.getElementById('progressText').textContent = `${totalScored}/13 fattori compilati`;
+
+    // Results card border
+    const resultsCard = document.getElementById('resultsCard');
+    resultsCard.classList.toggle('has-result', rec !== 'pending');
+
+    // Score bars
+    const effAugScore = getEffectiveAug(scores);
+    const scoreConfig = [
+        { key: 'roi',   label: 'ROI',               color: 'var(--c-roi)',   val: scores.roi },
+        { key: 'auto',  label: 'Automatizzabilità',  color: 'var(--c-auto)', val: scores.auto },
+        { key: 'aug',   label: 'Potenziamento',      color: 'var(--c-aug)',  val: scores.aug,
+          subLabel: scores.ready !== null && scores.aug !== null ? `Effettivo: ${effAugScore}` : null },
+        { key: 'ready', label: 'Prontezza',          color: 'var(--c-ready)', val: scores.ready }
+    ];
+
+    let scoresHtml = '';
+    for (const sc of scoreConfig) {
+        const display = sc.val !== null ? sc.val : '--';
+        const width = sc.val !== null ? sc.val : 0;
+        const subLabelHtml = sc.subLabel ? `<span style="font-size:11px;color:var(--yt-gray-500);font-weight:500;margin-left:8px">(${sc.subLabel})</span>` : '';
+        scoresHtml += `<div class="score-item">
+            <div class="score-label">
+                <span style="color:${sc.color}">${sc.label}${subLabelHtml}</span>
+                <span class="score-value" style="color:${sc.color}">${display}</span>
+            </div>
+            <div class="score-bar-track">
+                <div class="score-bar-fill" style="width:${width}%; background:${sc.color}"></div>
+            </div>
+        </div>`;
+    }
+    document.getElementById('scoresGrid').innerHTML = scoresHtml;
+
+    // Recommendation
+    const meta = REC_META[rec];
+    let recHtml = `<div class="recommendation-box ${meta.cssClass}">
+        <div class="rec-title">${meta.title}</div>
+        <div class="rec-desc">${meta.desc}</div>`;
+
+    if (rec === 'progressive') {
+        recHtml += `<div class="rec-phases">
+            <div class="rec-phase">
+                <span class="rec-phase-badge" style="background:#EFF6FF;color:#2563EB;">Fase 1</span>
+                <span>Forma le persone all'uso di strumenti AI per questa attività (AI Upskilling mirato)</span>
+            </div>
+            <div class="rec-phase">
+                <span class="rec-phase-badge" style="background:#ECFDF5;color:#059669;">Fase 2</span>
+                <span>Con il processo standardizzato, costruisci un agente AI (AI Agent development)</span>
+            </div>
+        </div>`;
+    }
+
+    recHtml += '</div>';
+    document.getElementById('recommendationBox').innerHTML = recHtml;
+
+    // Readiness note — strategic meaning
+    const readiness = scores.ready;
+    const effAug = getEffectiveAug(scores);
+    let readinessHtml = '';
+    if (readiness !== null && rec !== 'pending') {
+        if (readiness >= 60) {
+            readinessHtml = `<div class="readiness-note high"><strong>Prontezza alta (${readiness}/100)</strong> — Le persone sono aperte all'AI e la usano già. Il potenziamento con strumenti AI è praticabile e veloce da implementare.</div>`;
+        } else if (readiness >= 35) {
+            readinessHtml = `<div class="readiness-note medium"><strong>Prontezza media (${readiness}/100)</strong> — Le persone sono tiepide. Il potenziamento effettivo scende a ${effAug}/100 (da ${scores.aug}/100). Valutare se investire in formazione o puntare direttamente sull'automazione.</div>`;
+        } else {
+            if (rec === 'automate') {
+                readinessHtml = `<div class="readiness-note low"><strong>Prontezza bassa (${readiness}/100) — spinge verso l'automazione.</strong> Le persone resistono all'AI: forzare l'adozione di strumenti non funzionerà. Meglio automatizzare con un agente e bypassare la resistenza. Potenziamento effettivo: ${effAug}/100 (da ${scores.aug}/100 teorico).</div>`;
+            } else {
+                readinessHtml = `<div class="readiness-note low"><strong>Prontezza bassa (${readiness}/100)</strong> — Le persone resistono all'AI. Il potenziamento effettivo crolla a ${effAug}/100 (da ${scores.aug}/100 teorico). Se l'attività fosse anche automatizzabile, l'automazione sarebbe la via migliore.</div>`;
+            }
+        }
+    }
+    document.getElementById('readinessNote').innerHTML = readinessHtml;
+
+    // Save button
+    const nameField = document.getElementById('actName');
+    const canSave = rec !== 'pending' && nameField.value.trim() !== '';
+    document.getElementById('btnSave').disabled = !canSave;
+}
+
+function renderDashboard() {
+    const card = document.getElementById('dashboardCard');
+    if (activities.length === 0) {
+        card.style.display = 'none';
+        return;
+    }
+    card.style.display = 'block';
+
+    // Stats
+    const counts = { automate: 0, optimize: 0, progressive: 0, maintain: 0 };
+    for (const a of activities) counts[a.recommendation]++;
+
+    let statsHtml = '';
+    const statConfig = [
+        { key: 'automate',    label: 'Automatizza', color: 'var(--c-automate)' },
+        { key: 'optimize',    label: 'Potenzia',    color: 'var(--c-optimize)' },
+        { key: 'progressive', label: 'Progressivo', color: 'var(--c-progressive)' },
+        { key: 'maintain',    label: 'Mantieni',    color: 'var(--c-maintain)' }
+    ];
+    for (const s of statConfig) {
+        if (counts[s.key] > 0) {
+            statsHtml += `<div class="dashboard-stat">
+                <div class="stat-dot" style="background:${s.color}"></div>
+                <span class="stat-count">${counts[s.key]}</span> ${s.label}
+            </div>`;
+        }
+    }
+    document.getElementById('dashboardStats').innerHTML = statsHtml;
+
+    // Sort
+    const sorted = [...activities].sort((a, b) => {
+        let va = a.scores[sortColumn] ?? 0;
+        let vb = b.scores[sortColumn] ?? 0;
+        if (sortColumn === 'name') { va = a.name.toLowerCase(); vb = b.name.toLowerCase(); }
+        if (va < vb) return -1 * sortDir;
+        if (va > vb) return 1 * sortDir;
+        return 0;
+    });
+
+    // Table
+    const cols = [
+        { key: 'name',  label: 'Attività' },
+        { key: 'roi',   label: 'ROI' },
+        { key: 'auto',  label: 'Auto' },
+        { key: 'aug',   label: 'Potenz.' },
+        { key: 'ready', label: 'Pront.' },
+        { key: 'rec',   label: 'Raccomandazione' },
+        { key: 'actions', label: '' }
+    ];
+
+    let tableHtml = '<table class="activity-table"><thead><tr>';
+    for (const col of cols) {
+        const isSorted = sortColumn === col.key;
+        const arrow = col.key !== 'actions' && col.key !== 'rec'
+            ? `<span class="sort-arrow">${isSorted ? (sortDir === 1 ? '\u25B2' : '\u25BC') : ''}</span>`
+            : '';
+        const onclick = col.key !== 'actions' && col.key !== 'rec'
+            ? `onclick="sortBy('${col.key}')"`
+            : '';
+        tableHtml += `<th ${onclick}>${col.label}${arrow}</th>`;
+    }
+    tableHtml += '</tr></thead><tbody>';
+
+    for (const a of sorted) {
+        const recBadgeClass = a.recommendation;
+        const recLabel = { automate: 'Automatizza', optimize: 'Potenzia', progressive: 'Progressivo', maintain: 'Mantieni' }[a.recommendation];
+
+        tableHtml += `<tr onclick="editActivity('${a.id}')">
+            <td>
+                <div class="td-name">${esc(a.name)}</div>
+                <div class="td-function">${esc(a.function || '')}${a.process ? ' / ' + esc(a.process) : ''}</div>
+            </td>
+            <td class="td-score" style="color:var(--c-roi)">${a.scores.roi ?? '--'}</td>
+            <td class="td-score" style="color:var(--c-auto)">${a.scores.auto ?? '--'}</td>
+            <td class="td-score" style="color:var(--c-aug)">${a.scores.aug ?? '--'}</td>
+            <td class="td-score" style="color:var(--c-ready)">${a.scores.ready ?? '--'}</td>
+            <td><span class="rec-badge ${recBadgeClass}">${recLabel}</span></td>
+            <td>
+                <div class="td-actions" onclick="event.stopPropagation()">
+                    <button class="icon-btn delete" onclick="deleteActivity('${a.id}')" title="Elimina">&#10005;</button>
+                </div>
+            </td>
+        </tr>`;
+    }
+
+    tableHtml += '</tbody></table>';
+    document.getElementById('dashboardBody').innerHTML = tableHtml;
+}
+
+// ===================================================================
+// EVENT HANDLERS
+// ===================================================================
+
+function selectFactor(factorId, value) {
+    currentFactors[factorId] = value;
+    const factor = FACTORS.find(f => f.id === factorId);
+
+    // Update buttons
+    const buttons = document.querySelectorAll(`[data-factor="${factorId}"]`);
+    buttons.forEach(btn => {
+        btn.classList.toggle('selected', parseInt(btn.dataset.value) === value);
+    });
+
+    // Show example
+    const level = factor.levels.find(l => l.v === value);
+    const exEl = document.getElementById(`example-${factorId}`);
+    if (level) {
+        exEl.textContent = `${level.label} — ${level.ex}`;
+        exEl.classList.add('visible');
+    }
+
+    renderScores();
+}
+
+function saveActivity() {
+    const name = document.getElementById('actName').value.trim();
+    if (!name) return;
+
+    const scores = calcAllScores();
+    const rec = getRecommendation(scores);
+    if (rec === 'pending') return;
+
+    const activity = {
+        id: editingId || generateId(),
+        name: name,
+        function: document.getElementById('actFunction').value.trim(),
+        process: document.getElementById('actProcess').value.trim(),
+        notes: document.getElementById('actNotes').value.trim(),
+        factors: { ...currentFactors },
+        scores: { ...scores, effectiveAug: getEffectiveAug(scores) },
+        recommendation: rec,
+        updatedAt: new Date().toISOString()
+    };
+
+    if (editingId) {
+        const idx = activities.findIndex(a => a.id === editingId);
+        if (idx >= 0) activities[idx] = activity;
+        showToast('Attività aggiornata');
+    } else {
+        activities.push(activity);
+        showToast('Attività salvata');
+    }
+
+    persistActivities();
+    resetForm();
+    renderDashboard();
+}
+
+function editActivity(id) {
+    const activity = activities.find(a => a.id === id);
+    if (!activity) return;
+
+    editingId = id;
+    document.getElementById('formTitle').textContent = 'Modifica: ' + activity.name;
+    document.getElementById('actName').value = activity.name;
+    document.getElementById('actFunction').value = activity.function || '';
+    document.getElementById('actProcess').value = activity.process || '';
+    document.getElementById('actNotes').value = activity.notes || '';
+
+    currentFactors = { ...activity.factors };
+
+    // Re-render factor buttons
+    for (const [factorId, value] of Object.entries(currentFactors)) {
+        const buttons = document.querySelectorAll(`[data-factor="${factorId}"]`);
+        buttons.forEach(btn => {
+            btn.classList.toggle('selected', parseInt(btn.dataset.value) === value);
+        });
+        const factor = FACTORS.find(f => f.id === factorId);
+        const level = factor.levels.find(l => l.v === value);
+        const exEl = document.getElementById(`example-${factorId}`);
+        if (level && exEl) {
+            exEl.textContent = `${level.label} — ${level.ex}`;
+            exEl.classList.add('visible');
+        }
+    }
+
+    renderScores();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteActivity(id) {
+    activities = activities.filter(a => a.id !== id);
+    persistActivities();
+    renderDashboard();
+    if (editingId === id) resetForm();
+    showToast('Attività eliminata');
+}
+
+function resetForm() {
+    editingId = null;
+    currentFactors = {};
+    document.getElementById('formTitle').textContent = 'Nuova Attività';
+    document.getElementById('actName').value = '';
+    document.getElementById('actFunction').value = '';
+    document.getElementById('actProcess').value = '';
+    document.getElementById('actNotes').value = '';
+
+    document.querySelectorAll('.factor-btn').forEach(btn => btn.classList.remove('selected'));
+    document.querySelectorAll('.factor-example').forEach(el => { el.classList.remove('visible'); el.textContent = ''; });
+
+    renderScores();
+}
+
+function sortBy(column) {
+    if (sortColumn === column) {
+        sortDir *= -1;
+    } else {
+        sortColumn = column;
+        sortDir = -1;
+    }
+    renderDashboard();
+}
+
+function toggleMethodology() {
+    const btn = document.querySelector('.methodology-toggle');
+    const content = document.getElementById('methodologyContent');
+    btn.classList.toggle('open');
+    content.classList.toggle('open');
+}
+
+// ===================================================================
+// UTILITIES
+// ===================================================================
+
+function generateId() { return 'a_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5); }
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function persistActivities() { localStorage.setItem('yt-aif-activities', JSON.stringify(activities)); }
+
+function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('visible');
+    setTimeout(() => el.classList.remove('visible'), 2200);
+}
+
+// ===================================================================
+// INIT
+// ===================================================================
+
+renderFactors();
+renderScores();
+renderDashboard();
+
+// Live update on name change
+document.getElementById('actName').addEventListener('input', renderScores);
+</script>
+</body>
+</html>
